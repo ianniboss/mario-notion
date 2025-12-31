@@ -64,7 +64,7 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
     
     const submitData = {
       ...formData,
-      category_id: formData.category_id || null,
+      category_id: formData.category_id === "none" ? null : formData.category_id || null,
       due_date: formData.due_date ? formData.due_date.toISOString() : null,
     };
     
