@@ -44,7 +44,7 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
         description: task.description || "",
         status: task.status || "todo",
         priority: task.priority || "medium",
-        category_id: task.category_id || "",
+        category_id: task.category_id || "none",
         due_date: task.due_date ? new Date(task.due_date) : null,
       });
     } else {
