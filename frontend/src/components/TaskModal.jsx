@@ -53,7 +53,7 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
         description: "",
         status: "todo",
         priority: "medium",
-        category_id: "",
+        category_id: "none",
         due_date: null,
       });
     }
