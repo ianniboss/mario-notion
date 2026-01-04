@@ -31,7 +31,7 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
     description: "",
     status: "todo",
     priority: "medium",
-    category_id: "",
+    category_id: "none",
     due_date: null,
   });
 
@@ -73,36 +73,62 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]" data-testid="task-modal">
+      <DialogContent 
+        className="sm:max-w-[500px]" 
+        style={{
+          background: 'linear-gradient(180deg, #FAC000 0%, #E0A000 100%)',
+          border: '6px solid #000',
+          boxShadow: '8px 8px 0 #000',
+          borderRadius: '0',
+        }}
+        data-testid="task-modal"
+      >
         <DialogHeader>
-          <DialogTitle className="text-xl font-semibold font-['Manrope']">
-            {isEditing ? "Edit Task" : "Create New Task"}
+          <DialogTitle 
+            className="text-xl text-amber-900 flex items-center gap-2"
+            style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '14px', textShadow: '1px 1px 0 #FFF' }}
+          >
+            <span className="text-2xl">{isEditing ? "✏️" : "❓"}</span>
+            {isEditing ? "EDIT QUEST" : "NEW QUEST"}
           </DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-5 mt-4">
           {/* Title */}
           <div className="space-y-2">
-            <Label htmlFor="title">Title *</Label>
+            <Label 
+              htmlFor="title"
+              style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}
+            >
+              QUEST NAME *
+            </Label>
             <Input
               id="title"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="Enter task title"
+              placeholder="Enter quest name..."
               required
+              className="pixel-input"
               data-testid="task-title-input"
             />
           </div>
 
           {/* Description */}
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label 
+              htmlFor="description"
+              style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}
+            >
+              DETAILS
+            </Label>
             <Textarea
               id="description"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              placeholder="Add a description..."
+              placeholder="Quest details..."
               rows={3}
+              className="pixel-input"
+              style={{ minHeight: '80px' }}
               data-testid="task-description-input"
             />
           </div>
@@ -110,36 +136,46 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
           {/* Status & Priority Row */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Status</Label>
+              <Label style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}>
+                STATUS
+              </Label>
               <Select
                 value={formData.status}
                 onValueChange={(value) => setFormData({ ...formData, status: value })}
               >
-                <SelectTrigger data-testid="task-status-select">
+                <SelectTrigger 
+                  style={{ border: '4px solid #000', borderRadius: '0', background: '#FDF6E3', fontFamily: "'VT323', monospace", fontSize: '18px' }}
+                  data-testid="task-status-select"
+                >
                   <SelectValue placeholder="Select status" />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="todo">To Do</SelectItem>
-                  <SelectItem value="in_progress">In Progress</SelectItem>
-                  <SelectItem value="done">Done</SelectItem>
+                <SelectContent style={{ border: '3px solid #000', borderRadius: '0' }}>
+                  <SelectItem value="todo">🧱 To Do</SelectItem>
+                  <SelectItem value="in_progress">🏃 Running</SelectItem>
+                  <SelectItem value="done">🏁 Cleared</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <Label>Priority</Label>
+              <Label style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}>
+                POWER LEVEL
+              </Label>
               <Select
                 value={formData.priority}
                 onValueChange={(value) => setFormData({ ...formData, priority: value })}
               >
-                <SelectTrigger data-testid="task-priority-select">
-                  <SelectValue placeholder="Select priority" />
+                <SelectTrigger 
+                  style={{ border: '4px solid #000', borderRadius: '0', background: '#FDF6E3', fontFamily: "'VT323', monospace", fontSize: '18px' }}
+                  data-testid="task-priority-select"
+                >
+                  <SelectValue placeholder="Select power" />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="urgent">Urgent</SelectItem>
-                  <SelectItem value="high">High</SelectItem>
-                  <SelectItem value="medium">Medium</SelectItem>
-                  <SelectItem value="low">Low</SelectItem>
+                <SelectContent style={{ border: '3px solid #000', borderRadius: '0' }}>
+                  <SelectItem value="urgent">⭐ Star Power</SelectItem>
+                  <SelectItem value="high">🔥 Fire Flower</SelectItem>
+                  <SelectItem value="medium">🍄 Mushroom</SelectItem>
+                  <SelectItem value="low">🪙 Coin</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -148,22 +184,27 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
           {/* Category & Due Date Row */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Category</Label>
+              <Label style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}>
+                WORLD
+              </Label>
               <Select
                 value={formData.category_id}
                 onValueChange={(value) => setFormData({ ...formData, category_id: value })}
               >
-                <SelectTrigger data-testid="task-category-select">
-                  <SelectValue placeholder="Select category" />
+                <SelectTrigger 
+                  style={{ border: '4px solid #000', borderRadius: '0', background: '#FDF6E3', fontFamily: "'VT323', monospace", fontSize: '18px' }}
+                  data-testid="task-category-select"
+                >
+                  <SelectValue placeholder="Select world" />
                 </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="none">No Category</SelectItem>
+                <SelectContent style={{ border: '3px solid #000', borderRadius: '0' }}>
+                  <SelectItem value="none">🌍 No World</SelectItem>
                   {categories.map(cat => (
                     <SelectItem key={cat.id} value={cat.id}>
                       <div className="flex items-center gap-2">
                         <div 
-                          className="w-3 h-3 rounded-full" 
-                          style={{ backgroundColor: cat.color }}
+                          className="w-3 h-3" 
+                          style={{ backgroundColor: cat.color, border: '1px solid #000' }}
                         />
                         {cat.name}
                       </div>
@@ -174,19 +215,32 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
             </div>
 
             <div className="space-y-2">
-              <Label>Due Date</Label>
+              <Label style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}>
+                TIME LIMIT
+              </Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
                     className="w-full justify-start text-left font-normal"
+                    style={{ 
+                      border: '4px solid #000', 
+                      borderRadius: '0', 
+                      background: '#FDF6E3',
+                      fontFamily: "'VT323', monospace",
+                      fontSize: '18px',
+                    }}
                     data-testid="task-due-date-button"
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {formData.due_date ? format(formData.due_date, "PPP") : "Pick a date"}
+                    {formData.due_date ? format(formData.due_date, "PPP") : "Pick date"}
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
+                <PopoverContent 
+                  className="w-auto p-0" 
+                  align="start"
+                  style={{ border: '4px solid #000', borderRadius: '0' }}
+                >
                   <Calendar
                     mode="single"
                     selected={formData.due_date}
@@ -203,18 +257,35 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
           <div className="flex justify-end gap-3 pt-4">
             <Button
               type="button"
-              variant="outline"
               onClick={() => onOpenChange(false)}
+              style={{
+                background: '#8B4513',
+                color: 'white',
+                border: '4px solid #000',
+                boxShadow: '3px 3px 0 #000',
+                borderRadius: '0',
+                fontFamily: "'Press Start 2P', cursive",
+                fontSize: '10px',
+              }}
               data-testid="task-cancel-button"
             >
-              Cancel
+              CANCEL
             </Button>
             <Button 
               type="submit" 
               disabled={!formData.title.trim()}
+              style={{
+                background: '#43B047',
+                color: 'white',
+                border: '4px solid #000',
+                boxShadow: '3px 3px 0 #000',
+                borderRadius: '0',
+                fontFamily: "'Press Start 2P', cursive",
+                fontSize: '10px',
+              }}
               data-testid="task-submit-button"
             >
-              {isEditing ? "Update Task" : "Create Task"}
+              {isEditing ? "UPDATE" : "START!"}
             </Button>
           </div>
         </form>
