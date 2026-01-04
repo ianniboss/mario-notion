@@ -1,7 +1,22 @@
-/* App-specific styles */
+/* Mario-themed App styles */
+
+/* Sidebar - Pipe style */
 .sidebar {
-    background-color: #F7F7F5;
+    background: linear-gradient(180deg, #00A800 0%, #006400 100%);
+    border-right: 6px solid #000;
     transition: width 0.2s ease-in-out;
+    position: relative;
+}
+
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: #00C800;
+    border-bottom: 4px solid #000;
 }
 
 .sidebar-collapsed {
@@ -16,7 +31,13 @@
     transition: margin-left 0.2s ease-in-out;
 }
 
-/* Bento grid layout */
+/* Sky background with clouds */
+.sky-bg {
+    background: linear-gradient(180deg, #5C94FC 0%, #9CC8FC 100%);
+    position: relative;
+}
+
+/* Bento grid layout - Brick themed */
 .bento-grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
@@ -24,35 +45,64 @@
 }
 
 .bento-card {
-    background: white;
-    border: 1px solid #E5E7EB;
-    border-radius: 0.75rem;
+    background: linear-gradient(180deg, #E09050 0%, #C84C0C 100%);
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    border-radius: 0;
     padding: 1.5rem;
-    transition: box-shadow 0.2s ease;
+    transition: transform 0.2s ease;
+    color: #FFF;
 }
 
 .bento-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateY(-4px);
+    box-shadow: 4px 8px 0 #000;
 }
 
-/* View tabs */
+/* Question Block Card */
+.question-card {
+    background: #FAC000;
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    position: relative;
+}
+
+.question-card::after {
+    content: '?';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2rem;
+    color: #8B4513;
+    text-shadow: 2px 2px 0 #000;
+    opacity: 0.3;
+}
+
+/* View tabs - Block style */
 .view-tab {
     padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
+    border-radius: 0;
     font-weight: 500;
-    transition: background-color 0.15s ease;
+    border: 3px solid #000;
+    transition: all 0.15s ease;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
 }
 
 .view-tab:hover {
-    background-color: #F3F4F6;
+    background-color: #FAC000;
+    transform: translateY(-2px);
 }
 
 .view-tab.active {
-    background-color: #171717;
+    background-color: #E52521;
     color: white;
+    box-shadow: 2px 2px 0 #000;
 }
 
-/* Empty state */
+/* Empty state - Warp Pipe */
 .empty-state {
     display: flex;
     flex-direction: column;
@@ -60,4 +110,136 @@
     justify-content: center;
     padding: 4rem 2rem;
     text-align: center;
+}
+
+/* Pipe decoration */
+.pipe-top {
+    width: 80px;
+    height: 30px;
+    background: #00C800;
+    border: 4px solid #000;
+    border-radius: 4px 4px 0 0;
+    margin: 0 auto;
+}
+
+.pipe-body {
+    width: 60px;
+    height: 100px;
+    background: linear-gradient(90deg, #00A800 0%, #00C800 50%, #00A800 100%);
+    border-left: 4px solid #000;
+    border-right: 4px solid #000;
+    margin: 0 auto;
+}
+
+/* Mario Button */
+.mario-btn {
+    background: #E52521;
+    color: white;
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    border-radius: 0;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    transition: all 0.1s ease;
+    text-transform: uppercase;
+}
+
+.mario-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+.mario-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 #000;
+}
+
+/* Green Pipe Button */
+.pipe-btn {
+    background: linear-gradient(180deg, #00C800 0%, #00A800 100%);
+    color: white;
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 #000;
+}
+
+/* Gold Coin Button */
+.coin-btn {
+    background: #FAC000;
+    color: #8B4513;
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 #000;
+}
+
+/* Floating clouds */
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.9;
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+/* Ground blocks */
+.ground-block {
+    background: #C84C0C;
+    border: 2px solid #000;
+    width: 32px;
+    height: 32px;
+    display: inline-block;
+}
+
+/* Star animation */
+@keyframes starPower {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg);
+        filter: brightness(1);
+    }
+    50% { 
+        transform: scale(1.1) rotate(180deg);
+        filter: brightness(1.3);
+    }
+}
+
+.star-power {
+    animation: starPower 0.5s ease-in-out infinite;
+}
+
+/* Mushroom bounce */
+@keyframes mushroomBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.mushroom-bounce {
+    animation: mushroomBounce 0.8s ease-in-out infinite;
+}
+
+/* Retro text shadow */
+.retro-text {
+    text-shadow: 
+        2px 2px 0 #000,
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000;
+}
+
+/* 8-bit input style */
+.pixel-input {
+    border: 4px solid #000 !important;
+    border-radius: 0 !important;
+    background: #FDF6E3 !important;
+    font-family: 'VT323', monospace !important;
+    font-size: 18px !important;
+}
+
+.pixel-input:focus {
+    box-shadow: 4px 4px 0 #000 !important;
+    outline: none !important;
 }
