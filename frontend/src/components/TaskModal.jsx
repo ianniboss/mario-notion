@@ -159,7 +159,7 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
 
             <div className="space-y-2">
               <Label style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}>
-                POWER LEVEL
+                PRIORITY
               </Label>
               <Select
                 value={formData.priority}
@@ -185,7 +185,7 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}>
-                WORLD
+                CATEGORY
               </Label>
               <Select
                 value={formData.category_id}
@@ -216,7 +216,7 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
 
             <div className="space-y-2">
               <Label style={{ fontFamily: "'Press Start 2P', cursive", fontSize: '10px', color: '#5D2E0C' }}>
-                TIME LIMIT
+                DUE DATE
               </Label>
               <Popover>
                 <PopoverTrigger asChild>
