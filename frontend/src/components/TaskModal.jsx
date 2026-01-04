@@ -151,8 +151,8 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
                 </SelectTrigger>
                 <SelectContent style={{ border: '3px solid #000', borderRadius: '0' }}>
                   <SelectItem value="todo">🧱 To Do</SelectItem>
-                  <SelectItem value="in_progress">🏃 Running</SelectItem>
-                  <SelectItem value="done">🏁 Cleared</SelectItem>
+                  <SelectItem value="in_progress">🏃 In Progress</SelectItem>
+                  <SelectItem value="done">🏁 Done</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -172,10 +172,10 @@ export default function TaskModal({ open, onOpenChange, task, categories, onSubm
                   <SelectValue placeholder="Select power" />
                 </SelectTrigger>
                 <SelectContent style={{ border: '3px solid #000', borderRadius: '0' }}>
-                  <SelectItem value="urgent">⭐ Star Power</SelectItem>
-                  <SelectItem value="high">🔥 Fire Flower</SelectItem>
-                  <SelectItem value="medium">🍄 Mushroom</SelectItem>
-                  <SelectItem value="low">🪙 Coin</SelectItem>
+                  <SelectItem value="urgent">⭐ Urgent</SelectItem>
+                  <SelectItem value="high">🔥 High</SelectItem>
+                  <SelectItem value="medium">🍄 Medium</SelectItem>
+                  <SelectItem value="low">🪙 Low</SelectItem>
                 </SelectContent>
               </Select>
             </div>

@@ -172,8 +172,8 @@ export default function ListView({
             <SelectContent style={{ border: '3px solid #000', borderRadius: '0' }}>
               <SelectItem value="all">🎮 All Status</SelectItem>
               <SelectItem value="todo">🧱 To Do</SelectItem>
-              <SelectItem value="in_progress">🏃 Running</SelectItem>
-              <SelectItem value="done">🏁 Cleared</SelectItem>
+              <SelectItem value="in_progress">🏃 In Progress</SelectItem>
+              <SelectItem value="done">🏁 Done</SelectItem>
             </SelectContent>
           </Select>
 
@@ -186,11 +186,11 @@ export default function ListView({
               <SelectValue placeholder="Priority" />
             </SelectTrigger>
             <SelectContent style={{ border: '3px solid #000', borderRadius: '0' }}>
-              <SelectItem value="all">🎯 All Power</SelectItem>
-              <SelectItem value="urgent">⭐ Star</SelectItem>
-              <SelectItem value="high">🔥 Fire</SelectItem>
-              <SelectItem value="medium">🍄 Mushroom</SelectItem>
-              <SelectItem value="low">🪙 Coin</SelectItem>
+              <SelectItem value="all">🎯 All Priority</SelectItem>
+              <SelectItem value="urgent">⭐ Urgent</SelectItem>
+              <SelectItem value="high">🔥 High</SelectItem>
+              <SelectItem value="medium">🍄 Medium</SelectItem>
+              <SelectItem value="low">🪙 Low</SelectItem>
             </SelectContent>
           </Select>
 

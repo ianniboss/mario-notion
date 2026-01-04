@@ -11,9 +11,9 @@ import {
 import { format, parseISO, isToday, isPast } from "date-fns";
 
 const COLUMNS = [
-  { id: "todo", title: "TO DO", color: "#C84C0C", icon: "🧱", subtitle: "Brick Block" },
-  { id: "in_progress", title: "RUNNING", color: "#049CD8", icon: "🏃", subtitle: "Go Go Go!" },
-  { id: "done", title: "CLEARED!", color: "#43B047", icon: "🏁", subtitle: "Victory!" },
+  { id: "todo", title: "TO DO", color: "#C84C0C", icon: "🧱", subtitle: "Get started!" },
+  { id: "in_progress", title: "IN PROGRESS", color: "#049CD8", icon: "🏃", subtitle: "Go Go Go!" },
+  { id: "done", title: "DONE", color: "#43B047", icon: "🏁", subtitle: "Victory!" },
 ];
 
 export default function KanbanBoard({ 
