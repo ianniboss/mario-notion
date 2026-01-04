@@ -11,9 +11,9 @@ import {
 import { format, parseISO, isToday, isPast } from "date-fns";
 
 const COLUMNS = [
-  { id: "todo", title: "To Do", color: "#E5E7EB" },
-  { id: "in_progress", title: "In Progress", color: "#DBEAFE" },
-  { id: "done", title: "Done", color: "#DCFCE7" },
+  { id: "todo", title: "TO DO", color: "#C84C0C", icon: "🧱", subtitle: "Brick Block" },
+  { id: "in_progress", title: "RUNNING", color: "#049CD8", icon: "🏃", subtitle: "Go Go Go!" },
+  { id: "done", title: "CLEARED!", color: "#43B047", icon: "🏁", subtitle: "Victory!" },
 ];
 
 export default function KanbanBoard({ 
@@ -32,6 +32,16 @@ export default function KanbanBoard({
 
   const getCategoryById = (id) => categories.find(c => c.id === id);
 
+  const getPriorityIcon = (priority) => {
+    const icons = {
+      urgent: "⭐",
+      high: "🔥",
+      medium: "🍄",
+      low: "🪙"
+    };
+    return icons[priority] || "🍄";
+  };
+
   const getPriorityClass = (priority) => {
     const classes = {
       urgent: "priority-urgent",
@@ -45,7 +55,7 @@ export default function KanbanBoard({
   const formatDueDate = (dateStr) => {
     if (!dateStr) return null;
     const date = parseISO(dateStr);
-    if (isToday(date)) return "Today";
+    if (isToday(date)) return "TODAY!";
     return format(date, "MMM d");
   };
 
@@ -78,13 +88,35 @@ export default function KanbanBoard({
   };
 
   return (
-    <div data-testid="kanban-view">
+    <div 
+      data-testid="kanban-view"
+      className="min-h-screen"
+      style={{
+        background: 'linear-gradient(180deg, #5C94FC 0%, #9CC8FC 100%)',
+      }}
+    >
+      {/* Floating Clouds */}
+      <div className="absolute top-20 right-20 text-6xl opacity-80 cloud-float">☁️</div>
+      <div className="absolute top-32 right-80 text-4xl opacity-60 cloud-float" style={{ animationDelay: '1.5s' }}>☁️</div>
+
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-semibold text-gray-900 tracking-tight font-['Manrope']" data-testid="kanban-title">
-          Kanban Board
-        </h1>
-        <p className="text-gray-500 mt-1">Drag and drop tasks between columns</p>
+        <div className="flex items-center gap-3">
+          <span className="text-4xl">🚀</span>
+          <h1 
+            className="text-2xl font-bold text-white"
+            style={{ fontFamily: "'Press Start 2P', cursive", textShadow: '3px 3px 0 #000' }}
+            data-testid="kanban-title"
+          >
+            WARP ZONE
+          </h1>
+        </div>
+        <p 
+          className="text-white mt-2 text-xl"
+          style={{ fontFamily: "'VT323', monospace", textShadow: '1px 1px 0 #000' }}
+        >
+          Drag quests through the pipes!
+        </p>
       </div>
 
       {/* Kanban Columns */}
@@ -100,33 +132,86 @@ export default function KanbanBoard({
               onDrop={(e) => handleDrop(e, column.id)}
               data-testid={`kanban-column-${column.id}`}
             >
-              {/* Column Header */}
+              {/* Column Header - Pipe Style */}
               <div 
-                className="flex items-center justify-between mb-4 p-3 rounded-lg"
-                style={{ backgroundColor: column.color }}
+                className="mb-4 p-4"
+                style={{ 
+                  background: column.color,
+                  border: '4px solid #000',
+                  boxShadow: '4px 4px 0 #000',
+                }}
               >
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold text-gray-800">{column.title}</h3>
-                  <Badge variant="secondary" className="bg-white/50 text-gray-700">
-                    {columnTasks.length}
-                  </Badge>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-2xl">{column.icon}</span>
+                    <div>
+                      <h3 
+                        className="font-bold text-white text-xs"
+                        style={{ fontFamily: "'Press Start 2P', cursive", textShadow: '1px 1px 0 #000' }}
+                      >
+                        {column.title}
+                      </h3>
+                      <span 
+                        className="text-white/80 text-sm"
+                        style={{ fontFamily: "'VT323', monospace" }}
+                      >
+                        {column.subtitle}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span 
+                      className="px-2 py-1 text-white font-bold"
+                      style={{ 
+                        background: '#000',
+                        fontFamily: "'Press Start 2P', cursive",
+                        fontSize: '10px',
+                      }}
+                    >
+                      x{columnTasks.length}
+                    </span>
+                    <Button
+                      size="icon"
+                      className="h-8 w-8"
+                      style={{
+                        background: '#FAC000',
+                        border: '3px solid #000',
+                        borderRadius: '0',
+                      }}
+                      onClick={() => onNewTask(column.id)}
+                      data-testid={`add-task-${column.id}`}
+                    >
+                      <Plus className="h-4 w-4 text-amber-800" />
+                    </Button>
+                  </div>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7"
-                  onClick={() => onNewTask(column.id)}
-                  data-testid={`add-task-${column.id}`}
-                >
-                  <Plus className="h-4 w-4" />
-                </Button>
               </div>
 
               {/* Task Cards */}
-              <div className="space-y-3 kanban-column min-h-[400px]" data-testid={`tasks-${column.id}`}>
+              <div 
+                className="space-y-3 kanban-column min-h-[400px] p-3"
+                style={{
+                  background: 'rgba(0,0,0,0.1)',
+                  border: '4px dashed rgba(0,0,0,0.3)',
+                  borderRadius: '0',
+                }}
+                data-testid={`tasks-${column.id}`}
+              >
                 {columnTasks.length === 0 ? (
-                  <div className="flex items-center justify-center h-32 border-2 border-dashed border-gray-200 rounded-lg">
-                    <p className="text-gray-400 text-sm">Drop tasks here</p>
+                  <div 
+                    className="flex flex-col items-center justify-center h-32 text-center"
+                    style={{
+                      background: 'rgba(255,255,255,0.3)',
+                      border: '4px dashed rgba(0,0,0,0.2)',
+                    }}
+                  >
+                    <span className="text-3xl mb-2">🌟</span>
+                    <p 
+                      className="text-white/80 text-sm"
+                      style={{ fontFamily: "'VT323', monospace", textShadow: '1px 1px 0 rgba(0,0,0,0.5)' }}
+                    >
+                      Drop quests here!
+                    </p>
                   </div>
                 ) : (
                   columnTasks.map((task) => {
@@ -138,14 +223,22 @@ export default function KanbanBoard({
                         draggable
                         onDragStart={(e) => handleDragStart(e, task)}
                         onDragEnd={handleDragEnd}
-                        className={`task-card bg-white border border-gray-200 rounded-lg p-4 cursor-grab active:cursor-grabbing ${
+                        className={`task-card p-4 cursor-grab active:cursor-grabbing ${
                           draggedTask?.id === task.id ? 'opacity-50' : ''
                         }`}
+                        style={{
+                          background: '#FDF6E3',
+                          border: '4px solid #000',
+                          boxShadow: '3px 3px 0 #000',
+                        }}
                         data-testid={`task-card-${task.id}`}
                       >
                         {/* Task Header */}
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h4 className="font-medium text-gray-900 text-sm leading-tight">
+                          <h4 
+                            className="font-bold text-gray-900 text-sm leading-tight"
+                            style={{ fontFamily: "'VT323', monospace", fontSize: '18px' }}
+                          >
                             {task.title}
                           </h4>
                           <DropdownMenu>
@@ -154,23 +247,26 @@ export default function KanbanBoard({
                                 variant="ghost" 
                                 size="icon" 
                                 className="h-6 w-6 flex-shrink-0"
+                                style={{ border: '2px solid #000' }}
                                 data-testid={`task-menu-${task.id}`}
                               >
                                 <MoreHorizontal className="h-4 w-4" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
+                            <DropdownMenuContent align="end" style={{ border: '3px solid #000', borderRadius: '0' }}>
                               <DropdownMenuItem 
                                 onClick={() => onEditTask(task)}
                                 data-testid={`edit-task-${task.id}`}
+                                style={{ fontFamily: "'VT323', monospace", fontSize: '18px' }}
                               >
                                 <Edit className="h-4 w-4 mr-2" />
-                                Edit
+                                Edit Quest
                               </DropdownMenuItem>
                               <DropdownMenuItem 
                                 className="text-red-600"
                                 onClick={() => onDeleteTask(task.id)}
                                 data-testid={`delete-task-${task.id}`}
+                                style={{ fontFamily: "'VT323', monospace", fontSize: '18px' }}
                               >
                                 <Trash2 className="h-4 w-4 mr-2" />
                                 Delete
@@ -181,21 +277,27 @@ export default function KanbanBoard({
 
                         {/* Description */}
                         {task.description && (
-                          <p className="text-xs text-gray-500 mb-3 line-clamp-2">
+                          <p 
+                            className="text-gray-600 mb-3 line-clamp-2"
+                            style={{ fontFamily: "'VT323', monospace", fontSize: '16px' }}
+                          >
                             {task.description}
                           </p>
                         )}
 
                         {/* Tags */}
                         <div className="flex items-center gap-1.5 flex-wrap mb-2">
-                          <Badge className={`text-xs px-2 py-0 ${getPriorityClass(task.priority)}`}>
-                            {task.priority}
+                          <Badge className={`text-xs px-2 py-0.5 ${getPriorityClass(task.priority)}`}>
+                            {getPriorityIcon(task.priority)} {task.priority}
                           </Badge>
                           {category && (
                             <Badge 
-                              variant="outline" 
-                              className="text-xs px-2 py-0"
-                              style={{ borderColor: category.color, color: category.color }}
+                              className="text-xs px-2 py-0.5"
+                              style={{ 
+                                background: category.color, 
+                                color: '#FFF',
+                                border: '2px solid #000',
+                              }}
                             >
                               {category.name}
                             </Badge>
@@ -204,11 +306,14 @@ export default function KanbanBoard({
 
                         {/* Due Date */}
                         {task.due_date && (
-                          <div className={`flex items-center gap-1 text-xs ${
-                            isDueSoon(task.due_date) && task.status !== "done" 
-                              ? 'text-red-600' 
-                              : 'text-gray-500'
-                          }`}>
+                          <div 
+                            className={`flex items-center gap-1 text-xs px-2 py-1 w-fit ${
+                              isDueSoon(task.due_date) && task.status !== "done" 
+                                ? 'bg-red-500 text-white' 
+                                : 'bg-amber-400 text-amber-900'
+                            }`}
+                            style={{ border: '2px solid #000', fontFamily: "'VT323', monospace", fontSize: '16px' }}
+                          >
                             <Calendar className="h-3 w-3" />
                             {formatDueDate(task.due_date)}
                           </div>
@@ -222,6 +327,16 @@ export default function KanbanBoard({
           );
         })}
       </div>
+
+      {/* Ground Decoration */}
+      <div 
+        className="mt-8 h-8 w-full"
+        style={{
+          background: '#C84C0C',
+          borderTop: '4px solid #000',
+          backgroundImage: 'repeating-linear-gradient(90deg, transparent, transparent 30px, #000 30px, #000 34px)',
+        }}
+      />
     </div>
   );
 }
