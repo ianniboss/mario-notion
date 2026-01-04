@@ -29,6 +29,17 @@ Build a Notion-style task manager where users can add, edit, complete, and delet
 
 ## What's Been Implemented (December 31, 2025)
 
+### Mario Theme Update (January 2025)
+- Super Mario Bros retro color scheme (brick brown, sky blue, green pipes)
+- Full themed UI with Mario backgrounds, icons, and visual elements
+- Retro pixel fonts (Press Start 2P, VT323)
+- Mario-style sidebar with pipe decorations
+- Themed naming: World Map (Dashboard), Warp Zone (Kanban), Item Box (List)
+- Priority icons: ⭐ Star Power (urgent), 🔥 Fire Flower (high), 🍄 Mushroom (medium), 🪙 Coin (low)
+- Status icons: 🧱 Brick (todo), 🏃 Running (in_progress), 🏁 Cleared (done)
+- Question Block styled "New Quest" button and modal
+- Floating clouds, brick ground decoration, pipe-styled scrollbar
+
 ### Backend API Endpoints
 - `GET /api/` - Health check
 - `GET /api/tasks` - List all tasks with optional filters
